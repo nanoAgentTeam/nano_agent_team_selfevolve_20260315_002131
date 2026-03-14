@@ -123,4 +123,9 @@ User mission
 **What it does**: Wires previously dead-code modules into both entry points: ArxivSearchTool and ActivateSkillTool registered in tool_registry and added via add_tool() in main.py and agent_bridge.py; ParentProcessMonitorMiddleware added to watchdog extra_strategies in main.py and via add_strategy() in agent_bridge.py
 **Wired into**: main.py (watchdog add_tool + extra_strategies), src/tui/agent_bridge.py (_initialize_swarm_agent + _initialize_chat_engine), backend/llm/tool_registry.py (bootstrap_llm)
 
+### Round 3 — CodeHealthAnalyzerTool (FEATURE)
+**Changed**: backend/tools/code_health.py, backend/llm/tool_registry.py, main.py, src/tui/agent_bridge.py, tests/test_code_health.py, docs/system_design.md
+**What it does**: Adds a new tool that lets agents analyze Python source files for code health metrics — LOC, function/class counts, average function length, cyclomatic complexity estimates, longest/most-complex functions, and threshold violations — using only stdlib `ast`
+**Wired into**: main.py (watchdog.add_tool), src/tui/agent_bridge.py (_initialize_swarm_agent + _initialize_chat_engine), backend/llm/tool_registry.py (bootstrap_llm)
+
 <!-- rounds appended below by evolution process -->

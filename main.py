@@ -135,6 +135,7 @@ from backend.tools.grep import GrepTool
 from backend.tools.glob import GlobTool
 from backend.tools.evolution_workspace import EvolutionWorkspaceTool
 from backend.tools.data_analysis import DataAnalysisTool
+from backend.tools.code_health import CodeHealthAnalyzerTool
 from backend.tools.arxiv_search import ArxivSearchTool
 from backend.tools.activate_skill import ActivateSkillTool
 
@@ -430,6 +431,7 @@ def main():
         watchdog.add_tool(GrepTool())
         watchdog.add_tool(GlobTool())
         watchdog.add_tool(DataAnalysisTool())
+        watchdog.add_tool(CodeHealthAnalyzerTool())
         watchdog.add_tool(ArxivSearchTool())
         watchdog.add_tool(ActivateSkillTool())
 
