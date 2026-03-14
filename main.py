@@ -125,7 +125,7 @@ from src.core.agent_wrapper import SwarmAgent
 from backend.infra.config import Config
 from backend.tools.web_search import SearchTool
 from backend.tools.web_reader import WebReaderTool
-from src.core.middlewares import RequestMonitorMiddleware, ArchitectGuardMiddleware
+from src.core.middlewares import RequestMonitorMiddleware, ArchitectGuardMiddleware, ParentProcessMonitorMiddleware
 from backend.infra.envs.local import LocalEnvironment
 from backend.tools.bash import BashTool
 from backend.tools.write_file import WriteFileTool
@@ -135,6 +135,8 @@ from backend.tools.grep import GrepTool
 from backend.tools.glob import GlobTool
 from backend.tools.evolution_workspace import EvolutionWorkspaceTool
 from backend.tools.data_analysis import DataAnalysisTool
+from backend.tools.arxiv_search import ArxivSearchTool
+from backend.tools.activate_skill import ActivateSkillTool
 
 # Ensure project root is in path
 project_root = os.path.dirname(os.path.abspath(__file__))
@@ -393,6 +395,11 @@ def main():
             blackboard_dir=blackboard_dir,
             skip_user_verification=args.evolution
         )
+        parent_monitor = ParentProcessMonitorMiddleware(
+            parent_pid=os.getppid(),
+            agent_name=args.name,
+            blackboard_dir=blackboard_dir
+        )
 
         # The Watchdog uses the Architect role to design and spawn other agents.
         watchdog = SwarmAgent(
@@ -401,7 +408,7 @@ def main():
             blackboard_dir=blackboard_dir,
             model=args.model,
             max_iterations=200,  # Increased Budget for Watchdog
-            extra_strategies=[request_monitor, watchdog_guard],
+            extra_strategies=[request_monitor, watchdog_guard, parent_monitor],
             is_architect=True
         )
         
@@ -423,6 +430,8 @@ def main():
         watchdog.add_tool(GrepTool())
         watchdog.add_tool(GlobTool())
         watchdog.add_tool(DataAnalysisTool())
+        watchdog.add_tool(ArxivSearchTool())
+        watchdog.add_tool(ActivateSkillTool())
 
         # Evolution mode: add workspace commit/cleanup tool
         # finish_tool will BLOCK if this hasn't been called first

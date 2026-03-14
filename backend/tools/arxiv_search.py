@@ -1,9 +1,11 @@
 import requests
 import xml.etree.ElementTree as ET
 from typing import Dict, Any, List
+from backend.tools.base import BaseTool
 from backend.llm.decorators import schema_strict_validator
 
-class ArxivSearchTool:
+
+class ArxivSearchTool(BaseTool):
     """
     Search Arxiv for research papers.
     Uses the official arXiv API (http://export.arxiv.org/api/query).
@@ -35,18 +37,10 @@ class ArxivSearchTool:
             "required": ["query"]
         }
 
-    def to_openai_schema(self) -> Dict[str, Any]:
-        return {
-            "type": "function",
-            "function": {
-                "name": self.name,
-                "description": self.description,
-                "parameters": self.parameters_schema
-            }
-        }
-
     @schema_strict_validator
-    def execute(self, query: str, max_results: int = 5) -> str:
+    def execute(self, **params) -> str:
+        query: str = params["query"]
+        max_results: int = params.get("max_results", 5)
         base_url = "http://export.arxiv.org/api/query"
         params = {
             "search_query": query,

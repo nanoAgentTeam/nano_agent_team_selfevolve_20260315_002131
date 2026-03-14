@@ -61,7 +61,8 @@ User mission
 | File | Registered In | Used By |
 |------|--------------|---------|
 | `subagent.py` | `tool_registry.py` | Architect (legacy in-process subagent) |
-| `activate_skill.py` | `tool_registry.py` | All agents |
+| `activate_skill.py` | `tool_registry.py`, `main.py` | All agents |
+| `arxiv_search.py` | `tool_registry.py`, `main.py`, `agent_bridge.py` | All agents (search arXiv papers) |
 | `evolution_workspace.py` | injected in `main.py` evolution block | Watchdog (evolution mode only) |
 
 ### Source Tools (`src/tools/`)
@@ -116,5 +117,10 @@ User mission
 **Changed**: src/core/middlewares/cost_tracker.py, src/core/middlewares/__init__.py, main.py, docs/system_design.md, tests/test_cost_tracker.py
 **What it does**: Adds a middleware that monitors and reports token usage and estimated costs for LLM API calls
 **Wired into**: main.py (Watchdog middleware chain) and documented in system_design.md
+
+### Round 2 — Integration: Wire Dead-Code Tools & Middleware (INTEGRATION)
+**Changed**: backend/llm/tool_registry.py, main.py, src/tui/agent_bridge.py, tests/test_integration_wiring.py, docs/system_design.md
+**What it does**: Wires previously dead-code modules into both entry points: ArxivSearchTool and ActivateSkillTool registered in tool_registry and added via add_tool() in main.py and agent_bridge.py; ParentProcessMonitorMiddleware added to watchdog extra_strategies in main.py and via add_strategy() in agent_bridge.py
+**Wired into**: main.py (watchdog add_tool + extra_strategies), src/tui/agent_bridge.py (_initialize_swarm_agent + _initialize_chat_engine), backend/llm/tool_registry.py (bootstrap_llm)
 
 <!-- rounds appended below by evolution process -->

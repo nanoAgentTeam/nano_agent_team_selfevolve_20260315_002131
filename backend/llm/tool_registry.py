@@ -34,6 +34,7 @@ from backend.tools.activate_skill import ActivateSkillTool
 from backend.tools.grep import GrepTool
 from backend.tools.glob import GlobTool
 from backend.tools.data_analysis import DataAnalysisTool
+from backend.tools.arxiv_search import ArxivSearchTool
 from backend.utils.logger import Logger
 
 
@@ -192,6 +193,7 @@ def bootstrap_llm(agents_dir: str, skills_dir: str, engine_factory: Callable) ->
     registry.register_tool_class("grep", GrepTool)
     registry.register_tool_class("glob", GlobTool)
     registry.register_tool_class("data_analysis", DataAnalysisTool)
+    registry.register_tool_class("arxiv_search", ArxivSearchTool)
     
     # Register browser_use tool (check if browser installed first)
     try:

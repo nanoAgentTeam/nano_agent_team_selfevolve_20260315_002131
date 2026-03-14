@@ -209,6 +209,8 @@ class AgentBridge:
             from backend.tools.grep import GrepTool
             from backend.tools.glob import GlobTool
             from backend.tools.data_analysis import DataAnalysisTool
+            from backend.tools.arxiv_search import ArxivSearchTool
+            from backend.tools.activate_skill import ActivateSkillTool
             
             self._tools = [
                 SearchTool(),
@@ -220,6 +222,8 @@ class AgentBridge:
                 GrepTool(),
                 GlobTool(),
                 DataAnalysisTool(),
+                ArxivSearchTool(),
+                ActivateSkillTool(),
                 BrowserUseTool(get_model_key_fn=self._get_model_key_for_browser),
             ]
 
@@ -297,7 +301,11 @@ class AgentBridge:
         
         # Add data analysis tool
         from backend.tools.data_analysis import DataAnalysisTool
+        from backend.tools.arxiv_search import ArxivSearchTool
+        from backend.tools.activate_skill import ActivateSkillTool
         self._swarm_agent.add_tool(DataAnalysisTool())
+        self._swarm_agent.add_tool(ArxivSearchTool())
+        self._swarm_agent.add_tool(ActivateSkillTool())
         
         # Initialize RequestMonitorMiddleware for TUI
         # This enables the TUI to handle permission requests via dialogs
@@ -307,6 +315,15 @@ class AgentBridge:
             confirmation_callback=self._confirmation_callback
         )
         self._swarm_agent.add_strategy(request_monitor)
+        
+        # Add parent process monitor for graceful shutdown
+        from src.core.middlewares import ParentProcessMonitorMiddleware
+        import os
+        self._swarm_agent.add_strategy(ParentProcessMonitorMiddleware(
+            parent_pid=os.getppid(),
+            agent_name=self.config.swarm_name,
+            blackboard_dir=bb_dir
+        ))
         
         # Add role-specific guard middleware
         if self.config.use_architect_prompt:
