@@ -208,6 +208,7 @@ class AgentBridge:
             # Fallback: Add basic tools manually
             from backend.tools.grep import GrepTool
             from backend.tools.glob import GlobTool
+            from backend.tools.data_analysis import DataAnalysisTool
             
             self._tools = [
                 SearchTool(),
@@ -218,6 +219,7 @@ class AgentBridge:
                 EditFileTool(env=env),
                 GrepTool(),
                 GlobTool(),
+                DataAnalysisTool(),
                 BrowserUseTool(get_model_key_fn=self._get_model_key_for_browser),
             ]
 
@@ -292,6 +294,10 @@ class AgentBridge:
         self._swarm_agent.add_tool(WriteFileTool(env=env))
         self._swarm_agent.add_tool(ReadFileTool(env=env))
         self._swarm_agent.add_tool(EditFileTool(env=env))
+        
+        # Add data analysis tool
+        from backend.tools.data_analysis import DataAnalysisTool
+        self._swarm_agent.add_tool(DataAnalysisTool())
         
         # Initialize RequestMonitorMiddleware for TUI
         # This enables the TUI to handle permission requests via dialogs

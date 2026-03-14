@@ -107,6 +107,11 @@ User mission
 
 *(Each PASS round appends here. Newest at top.)*
 
+### Round 1 — DataAnalysisTool (FEATURE)
+**Changed**: backend/tools/data_analysis.py, backend/llm/tool_registry.py, main.py, src/tui/agent_bridge.py, tests/test_data_analysis.py, docs/system_design.md
+**What it does**: Adds a new tool that lets agents analyse tabular data files (CSV, TSV, JSON, Excel) with operations: describe, head, query, stats, value_counts, corr — powered by pandas
+**Wired into**: main.py (watchdog.add_tool), src/tui/agent_bridge.py (_initialize_swarm_agent + _initialize_chat_engine), backend/llm/tool_registry.py (bootstrap_llm)
+
 ### Round 1 — Cost Tracking Middleware (FEATURE)
 **Changed**: src/core/middlewares/cost_tracker.py, src/core/middlewares/__init__.py, main.py, docs/system_design.md, tests/test_cost_tracker.py
 **What it does**: Adds a middleware that monitors and reports token usage and estimated costs for LLM API calls
