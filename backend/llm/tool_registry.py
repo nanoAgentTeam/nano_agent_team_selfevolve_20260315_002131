@@ -35,6 +35,7 @@ from backend.tools.grep import GrepTool
 from backend.tools.glob import GlobTool
 from backend.tools.data_analysis import DataAnalysisTool
 from backend.tools.code_health import CodeHealthAnalyzerTool
+from backend.tools.dependency_graph import DependencyGraphTool
 from backend.tools.arxiv_search import ArxivSearchTool
 from backend.utils.logger import Logger
 
@@ -195,6 +196,7 @@ def bootstrap_llm(agents_dir: str, skills_dir: str, engine_factory: Callable) ->
     registry.register_tool_class("glob", GlobTool)
     registry.register_tool_class("data_analysis", DataAnalysisTool)
     registry.register_tool_class("code_health_analyzer", CodeHealthAnalyzerTool)
+    registry.register_tool_class("dependency_graph", DependencyGraphTool)
     registry.register_tool_class("arxiv_search", ArxivSearchTool)
     
     # Register browser_use tool (check if browser installed first)

@@ -210,6 +210,7 @@ class AgentBridge:
             from backend.tools.glob import GlobTool
             from backend.tools.data_analysis import DataAnalysisTool
             from backend.tools.code_health import CodeHealthAnalyzerTool
+            from backend.tools.dependency_graph import DependencyGraphTool
             from backend.tools.arxiv_search import ArxivSearchTool
             from backend.tools.activate_skill import ActivateSkillTool
             
@@ -224,6 +225,7 @@ class AgentBridge:
                 GlobTool(),
                 DataAnalysisTool(),
                 CodeHealthAnalyzerTool(),
+                DependencyGraphTool(),
                 ArxivSearchTool(),
                 ActivateSkillTool(),
                 BrowserUseTool(get_model_key_fn=self._get_model_key_for_browser),
@@ -308,6 +310,7 @@ class AgentBridge:
         from backend.tools.activate_skill import ActivateSkillTool
         self._swarm_agent.add_tool(DataAnalysisTool())
         self._swarm_agent.add_tool(CodeHealthAnalyzerTool())
+        self._swarm_agent.add_tool(DependencyGraphTool())
         self._swarm_agent.add_tool(ArxivSearchTool())
         self._swarm_agent.add_tool(ActivateSkillTool())
         

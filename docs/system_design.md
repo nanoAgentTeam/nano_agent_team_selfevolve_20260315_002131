@@ -128,4 +128,9 @@ User mission
 **What it does**: Adds a new tool that lets agents analyze Python source files for code health metrics — LOC, function/class counts, average function length, cyclomatic complexity estimates, longest/most-complex functions, and threshold violations — using only stdlib `ast`
 **Wired into**: main.py (watchdog.add_tool), src/tui/agent_bridge.py (_initialize_swarm_agent + _initialize_chat_engine), backend/llm/tool_registry.py (bootstrap_llm)
 
+### Round 4 — DependencyGraphTool (FEATURE)
+**Changed**: backend/tools/dependency_graph.py, backend/llm/tool_registry.py, main.py, src/tui/agent_bridge.py, tests/test_dependency_graph.py, docs/system_design.md
+**What it does**: Adds a new tool that lets agents analyze Python project import dependencies via AST — builds a full dependency graph and supports actions: analyze_project (full graph with metrics), find_circular_deps, find_orphans, find_hub_modules, trace_dependencies (upstream/downstream for a specific module)
+**Wired into**: main.py (watchdog.add_tool), src/tui/agent_bridge.py (_initialize_swarm_agent + _initialize_chat_engine), backend/llm/tool_registry.py (bootstrap_llm)
+
 <!-- rounds appended below by evolution process -->
