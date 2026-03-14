@@ -213,6 +213,7 @@ class AgentBridge:
             from backend.tools.dependency_graph import DependencyGraphTool
             from backend.tools.arxiv_search import ArxivSearchTool
             from backend.tools.activate_skill import ActivateSkillTool
+            from backend.tools.experience_memory import ExperienceMemoryTool
             
             self._tools = [
                 SearchTool(),
@@ -228,6 +229,7 @@ class AgentBridge:
                 DependencyGraphTool(),
                 ArxivSearchTool(),
                 ActivateSkillTool(),
+                ExperienceMemoryTool(),
                 BrowserUseTool(get_model_key_fn=self._get_model_key_for_browser),
             ]
 
@@ -308,11 +310,13 @@ class AgentBridge:
         from backend.tools.code_health import CodeHealthAnalyzerTool
         from backend.tools.arxiv_search import ArxivSearchTool
         from backend.tools.activate_skill import ActivateSkillTool
+        from backend.tools.experience_memory import ExperienceMemoryTool
         self._swarm_agent.add_tool(DataAnalysisTool())
         self._swarm_agent.add_tool(CodeHealthAnalyzerTool())
         self._swarm_agent.add_tool(DependencyGraphTool())
         self._swarm_agent.add_tool(ArxivSearchTool())
         self._swarm_agent.add_tool(ActivateSkillTool())
+        self._swarm_agent.add_tool(ExperienceMemoryTool())
         
         # Initialize RequestMonitorMiddleware for TUI
         # This enables the TUI to handle permission requests via dialogs

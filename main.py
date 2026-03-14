@@ -139,6 +139,7 @@ from backend.tools.code_health import CodeHealthAnalyzerTool
 from backend.tools.dependency_graph import DependencyGraphTool
 from backend.tools.arxiv_search import ArxivSearchTool
 from backend.tools.activate_skill import ActivateSkillTool
+from backend.tools.experience_memory import ExperienceMemoryTool
 
 # Ensure project root is in path
 project_root = os.path.dirname(os.path.abspath(__file__))
@@ -436,6 +437,7 @@ def main():
         watchdog.add_tool(DependencyGraphTool())
         watchdog.add_tool(ArxivSearchTool())
         watchdog.add_tool(ActivateSkillTool())
+        watchdog.add_tool(ExperienceMemoryTool())
 
         # Evolution mode: add workspace commit/cleanup tool
         # finish_tool will BLOCK if this hasn't been called first

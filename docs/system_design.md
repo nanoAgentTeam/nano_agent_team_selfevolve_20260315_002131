@@ -134,3 +134,8 @@ User mission
 **Wired into**: main.py (watchdog.add_tool), src/tui/agent_bridge.py (_initialize_swarm_agent + _initialize_chat_engine), backend/llm/tool_registry.py (bootstrap_llm)
 
 <!-- rounds appended below by evolution process -->
+
+### Round 5 — ExperienceMemoryTool (FEATURE)
+**Changed**: backend/tools/experience_memory.py, backend/llm/tool_registry.py, main.py, src/tui/agent_bridge.py, tests/test_experience_memory.py, docs/system_design.md
+**What it does**: Adds a persistent memory tool that lets agents save structured lessons (task_type, problem, approach, outcome, lesson) and retrieve them via keyword search or chronological listing — enables cross-session learning from past experiences
+**Wired into**: main.py (watchdog.add_tool), src/tui/agent_bridge.py (_initialize_swarm_agent + _initialize_chat_engine), backend/llm/tool_registry.py (bootstrap_llm)
